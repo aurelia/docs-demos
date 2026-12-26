@@ -7,7 +7,7 @@ import { ITenant, MyApp as component } from './my-app';
   // this is '/', '/app', or '/TENANT_NAME/app', and the path of a page can follow
   const path = location.pathname;
   const tenant =
-    (!path.startsWith('/app') && path != '/'
+    (!/^\/app(\/|$)/.test(path) && path != '/'
       ? path.split('/')[1]
       : null) ?? 'none';
   const basePath = tenant === 'none' ? '/app' : `/${tenant}/app`;
