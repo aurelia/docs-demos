@@ -1,0 +1,8 @@
+<let details-shown.bind="false"></let>
+<au-slot name="name"></au-slot>
+<button click.trigger="detailsShown=!detailsShown">Toggle details</button>
+<div if.bind="detailsShown">
+  <au-slot name="name"></au-slot>
+  <au-slot name="role"></au-slot>
+  <au-slot name="details"></au-slot>
+</div>

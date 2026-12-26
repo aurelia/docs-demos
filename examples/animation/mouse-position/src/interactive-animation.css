@@ -1,0 +1,12 @@
+.interactive-area {
+  padding: 40px;
+  transition: 0.3s background-color ease-in-out;
+  border-radius: 8px;
+  cursor: crosshair;
+  min-height: 200px;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

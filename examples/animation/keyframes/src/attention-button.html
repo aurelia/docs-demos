@@ -1,0 +1,7 @@
+<button
+  type="button"
+  class.bind="isAnimating ? 'wiggle' : ''"
+  disabled.bind="isAnimating"
+  click.trigger="animateButton()">
+  ${isAnimating ? 'Wiggling...' : 'Click to Wiggle!'}
+</button>

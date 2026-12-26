@@ -1,0 +1,14 @@
+<button click.trigger="fire('bs.foo.bar')">Fire bs.foo.bar</button>
+<button click.trigger="fire('bs.foo.fizz')">Fire bs.foo.fizz</button>
+<button click.trigger="fire('bs.foo.bar.fizz')">Fire bs.foo.bar.fizz</button>
+
+<div
+  ref="target"
+  foo.bar.bs="ev => handleCustomEvent(ev)"
+  foo.fizz.bs="ev => handleCustomEvent(ev)"
+  foo.bar.fizz.bs="ev => handleCustomEvent(ev)">
+  Handled events:
+  <ol>
+    <li repeat.for="name of handled">${name}</li>
+  </ol>
+</div>

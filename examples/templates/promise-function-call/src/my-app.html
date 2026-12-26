@@ -1,0 +1,12 @@
+<div promise.bind="fetchAdvice(adviceIndex)">
+  <span pending>Fetching advice...</span>
+  <span then="adviceData">
+    Advice ID: ${adviceData.slip.id}<br>
+    "${adviceData.slip.advice}"
+    <button click.trigger="adviceIndex = adviceIndex + 1">Get New Advice</button>
+  </span>
+  <span catch="fetchError">
+    Failed to get advice. Error: ${fetchError}
+    <button click.trigger="adviceIndex = adviceIndex + 1">Try Again</button>
+  </span>
+</div>
