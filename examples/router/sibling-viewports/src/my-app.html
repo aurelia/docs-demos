@@ -1,0 +1,16 @@
+<style>
+  div.content {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+  }
+</style>
+
+<nav>
+  <a load="products">Products</a>
+</nav>
+
+<div class="content">
+  <au-viewport name="list" default="products"></au-viewport>
+  <au-viewport name="details" default.bind="null"></au-viewport>
+</div>

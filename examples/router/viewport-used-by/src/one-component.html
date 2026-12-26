@@ -1,0 +1,10 @@
+<h2>One component for each viewport</h2>
+
+<nav>
+  <a load="ce-one">ce-one</a>
+  <a load="ce-two">ce-two</a>
+  <a load.bind="['ce-two', 'ce-one']">ce-two and ce-one</a>
+</nav>
+
+<au-viewport used-by="ce-two"></au-viewport>
+<au-viewport used-by="ce-one"></au-viewport>

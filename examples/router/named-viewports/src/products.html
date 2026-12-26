@@ -1,0 +1,9 @@
+<div promise.bind="promise">
+  <span pending>Fetching products...</span>
+  <div then.bind="data">
+    Fetched ${data.length} products
+    <ul>
+      <li repeat.for="item of data">${item.title}</li>
+    </ul>
+  </div>
+</div>

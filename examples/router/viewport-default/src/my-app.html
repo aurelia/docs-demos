@@ -1,0 +1,33 @@
+<style>
+  div.content {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+  au-viewport {
+    border: 2px solid gray;
+    padding: 0.5rem;
+  }
+</style>
+
+<nav>
+  <a load="/">Defaults</a>
+  <a load="foo/21">foo/21</a>
+  <a load.bind="['foo/21', 'ce-one']">foo/21 and ce-one</a>
+</nav>
+
+<div class="content">
+
+  <!-- loads the empty route -->
+  <au-viewport></au-viewport>
+
+  <!-- loads the ce-two with parameter -->
+  <au-viewport default="foo/42"></au-viewport>
+
+  <!-- loads the ce-one -->
+  <au-viewport default="ce-one"></au-viewport>
+
+  <!-- loads the ce-two without parameter -->
+  <au-viewport default="foo"></au-viewport>
+
+</div>

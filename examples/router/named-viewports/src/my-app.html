@@ -1,0 +1,23 @@
+<style>
+  div.content {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  au-viewport {
+    min-width: 10rem;
+    border: 2px solid gray;
+  }
+</style>
+
+<label>Product (1 to 3) <input type="number" min="1" max="3" value.bind="id"></label>
+
+<nav>
+  <a load.bind="[{ component: 'products', viewport: 'list' }, { component: 'details', params: { id }, viewport: 'details' }]">Load products and details/${id}</a>
+  <a load.bind="{ component: 'details', params: { id }, viewport: 'details' }">Load details/${id}</a>
+</nav>
+
+<div class="content">
+  <au-viewport name="list"></au-viewport>
+  <au-viewport name="details"></au-viewport>
+</div>

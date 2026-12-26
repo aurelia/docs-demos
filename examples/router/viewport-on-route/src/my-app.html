@@ -1,0 +1,19 @@
+<style>
+  au-viewport {
+    display: block;
+    margin-top: 1rem;
+    border: 2px solid gray;
+  }
+</style>
+
+<nav>
+  <!-- clicking this will load the products into the 'list' viewport -->
+  <a load="products">products</a>
+  <!-- clicking this will load the products into the 'list' viewport and the details of product #3 into the 'details' viewport -->
+  <a load.bind="['products', 'details/3']">products and details/3</a>
+  <!-- the same for product #2: the order does not matter -->
+  <a load.bind="['details/2', 'products']">details/2 and products</a>
+</nav>
+
+<au-viewport name="list"></au-viewport>
+<au-viewport name="details"></au-viewport>
