@@ -1,0 +1,10 @@
+<div promise.bind="promise">
+  <span pending>Fetching products...</span>
+  <ul then.bind="data">
+    <li repeat.for="item of data">
+      <a href="../product/${item.id}">${item.title}</a>,
+      <a href="../product/${item.id}/image">with image</a>,
+      <a href="../product/${item.id}/foo/bar">with another path</a>
+    </li>
+  </ul>
+</div>

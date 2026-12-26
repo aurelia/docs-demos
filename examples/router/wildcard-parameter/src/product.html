@@ -1,0 +1,9 @@
+<div promise.bind="promise">
+  <span pending>Fetching product...</span>
+  <div then.bind="product">
+    <h3>${product.title}</h3>
+    <h4>Price: ${product.price}</h4>
+    <p>${product.description}</p>
+    <div if.bind="showImage" style="font-size: 5rem">${product.image}</div>
+  </div>
+</div>

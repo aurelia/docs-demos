@@ -1,0 +1,11 @@
+<div promise.bind="promise">
+  <span pending>Fetching products...</span>
+  <ul then.bind="data">
+    <li>
+      <a href="../product">Random product</a>
+    </li>
+    <li repeat.for="item of data">
+      <a href="../product/${item.id}">${item.title}</a>
+    </li>
+  </ul>
+</div>
