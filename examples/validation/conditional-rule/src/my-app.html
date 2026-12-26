@@ -1,0 +1,11 @@
+<form submit.trigger="submit()">
+  <p>
+    <label>Age <input type="number" value.bind="person.age"></label>
+  </p>
+  <p>
+    <validation-container>
+      <label>Guardian name <input value.bind="person.guardianName & validate"></label>
+    </validation-container>
+  </p>
+  <button>Submit</button>
+</form>

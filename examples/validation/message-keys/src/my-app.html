@@ -1,0 +1,26 @@
+<form submit.trigger="submit()">
+  <h2>A new key for the required rule</h2>
+  <p>
+    <validation-container>
+      <label>Name (key foobar) <input value.bind="person.name & validate"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>Age (without a key) <input value.bind="person.age & validate"></label>
+    </validation-container>
+  </p>
+
+  <h2>A custom rule with two keys: any name but John Doe</h2>
+  <p>
+    <validation-container>
+      <label>Name (key1) <input value.bind="person1.name & validate"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>Name (key2) <input value.bind="person2.name & validate"></label>
+    </validation-container>
+  </p>
+  <button>Submit</button>
+</form>

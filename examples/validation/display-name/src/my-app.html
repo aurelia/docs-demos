@@ -1,0 +1,13 @@
+<form submit.trigger="submit()">
+  <p>
+    <validation-container>
+      <label>Address <input value.bind="person.address.line1 & validate"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>Guess the number (it is ${target}) <input value.bind="guess & validate:'manual'"></label>
+    </validation-container>
+  </p>
+  <button>Submit</button>
+</form>

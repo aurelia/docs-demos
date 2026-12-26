@@ -1,0 +1,15 @@
+<form submit.trigger="submit()">
+  <p>
+    <validation-container>
+      <label>Email <input value.bind="person.email & validate:'manual'"></label>
+    </validation-container>
+  </p>
+  <button>Submit</button>
+</form>
+
+<p>These emails are taken: a@a.com, test@example.com.</p>
+
+<h2>Executions of UniqueRule: ${requests.length}</h2>
+<ul>
+  <li repeat.for="email of requests">${email}</li>
+</ul>

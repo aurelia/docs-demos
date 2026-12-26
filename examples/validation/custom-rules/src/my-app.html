@@ -1,0 +1,20 @@
+<form submit.trigger="submit()">
+  <p>
+    <validation-container>
+      <label>Name (satisfies) <input value.bind="person1.name & validate"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>Name (NotTestName) <input value.bind="person2.name & validate"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>Age (IntegerRangeRule 42 to 84) <input value.bind="person2.age & validate"></label>
+    </validation-container>
+  </p>
+  <button>Submit</button>
+</form>
+
+<p>These names are not accepted: John Doe, Max Mustermann.</p>

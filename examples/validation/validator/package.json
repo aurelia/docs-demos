@@ -1,0 +1,19 @@
+{
+  "name": "validator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite"
+  },
+  "dependencies": {
+    "@aurelia/validation": "latest",
+    "aurelia": "latest"
+  },
+  "devDependencies": {
+    "@aurelia/vite-plugin": "latest",
+    "vite": "^7.3.1"
+  },
+  "stackblitz": {
+    "startCommand": "npm start"
+  }
+}

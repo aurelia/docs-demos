@@ -1,0 +1,7 @@
+<form submit.trigger="submit()">
+  <p>
+    <label>Name <input value.bind="person.name"></label>
+    <span repeat.for="error of errors">${error}</span>
+  </p>
+  <button>Submit</button>
+</form>
