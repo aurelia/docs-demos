@@ -1,0 +1,23 @@
+<style>
+  div.content {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+  }
+</style>
+
+<div class="content">
+  <div promise.bind="promise">
+    <span pending>Fetching products...</span>
+    <div then.bind="data">
+      Fetched ${data.length} products
+      <ul>
+        <li repeat.for="item of data">
+          <a href="${item.id}/details">${item.title}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <au-viewport></au-viewport> <!-- the child viewport -->
+</div>
