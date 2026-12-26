@@ -1,0 +1,48 @@
+name: Demos
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # with the latest releases of Aurelia and Vite
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+
+  load-on-stackblitz:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run load-on-stackblitz
+      # GitHub turns a weekly run off after 60 days without a commit. Turning it on again starts the 60 days anew.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/demos.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

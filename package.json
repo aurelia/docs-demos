@@ -1,0 +1,29 @@
+{
+  "name": "docs-demos",
+  "private": true,
+  "type": "module",
+  "description": "The live demos of the Aurelia 2 documentation",
+  "license": "MIT",
+  "scripts": {
+    "boilerplate": "node scripts/boilerplate.mjs",
+    "check": "node scripts/boilerplate.mjs --check && tsc --noEmit",
+    "test": "playwright test",
+    "load-on-stackblitz": "node scripts/load-on-stackblitz.mjs"
+  },
+  "dependencies": {
+    "@aurelia/i18n": "latest",
+    "@aurelia/router": "latest",
+    "@aurelia/validation": "latest",
+    "@aurelia/validation-html": "latest",
+    "@aurelia/validation-i18n": "latest",
+    "animejs": "^4.0.0",
+    "aurelia": "latest"
+  },
+  "devDependencies": {
+    "@aurelia/vite-plugin": "latest",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}
