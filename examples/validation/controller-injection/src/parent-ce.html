@@ -1,0 +1,10 @@
+<form submit.trigger="submit()">
+  <h3>The parent</h3>
+  <validation-container>
+    <input value.bind="person.name & validate" placeholder="Name">
+  </validation-container>
+
+  <child-ce person.bind="person" parent-controller.bind="controller"></child-ce>
+
+  <button>Submit</button>
+</form>

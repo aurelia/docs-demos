@@ -1,0 +1,5 @@
+{
+  "address": "Anschrift",
+  "required": "Geben Sie einen Wert für ${$displayName} ein.",
+  "addressLength": "${$displayName} braucht mindestens ${$rule.length} Zeichen."
+}

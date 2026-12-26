@@ -1,0 +1,18 @@
+<input value.bind="person.age & validate:'manual'" placeholder="Age">
+<p>
+  <button click.trigger="addSubscriber()">Add the subscriber</button>
+  <button click.trigger="removeSubscriber()">Remove the subscriber</button>
+</p>
+<p>
+  <button click.trigger="validate()">Validate</button>
+  <button click.trigger="reset()">Reset</button>
+</p>
+
+<h3>Events that the subscriber received</h3>
+<ol>
+  <li repeat.for="event of subscriber.events">
+    ${event.kind}
+    <div repeat.for="added of event.addedResults">Added: ${added.result}</div>
+    <div repeat.for="removed of event.removedResults">Removed: ${removed.result}</div>
+  </li>
+</ol>

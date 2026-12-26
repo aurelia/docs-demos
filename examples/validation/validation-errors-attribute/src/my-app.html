@@ -1,0 +1,26 @@
+<form submit.trigger="submit()">
+  <h3>One attribute for each input</h3>
+  <div validation-errors.from-view="nameErrors"> <!--binds all errors for name to the "nameErrors" property-->
+    <input value.bind="person.name & validate" placeholder="Name">
+    <div>
+      <span repeat.for="error of nameErrors">${error.result.message}</span>
+    </div>
+  </div>
+  <div validation-errors.from-view="ageErrors"> <!--binds all errors for age to the "ageErrors" property-->
+    <input value.bind="person.age & validate" placeholder="Age">
+    <div>
+      <span repeat.for="error of ageErrors">${error.result.message}</span>
+    </div>
+  </div>
+
+  <h3>One attribute for two inputs</h3>
+  <div validation-errors.from-view="errors"> <!--binds all errors for address and city to the "errors" property-->
+    <input value.bind="person.address & validate" placeholder="Address">
+    <input value.bind="person.city & validate" placeholder="City">
+    <div>
+      <span repeat.for="error of errors">${error.result.message} </span>
+    </div>
+  </div>
+
+  <button>Submit</button>
+</form>

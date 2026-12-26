@@ -1,0 +1,9 @@
+<form submit.trigger="submit()">
+  <input value.bind="person.name & validate" placeholder="Name">
+  <input value.bind="person.age & validate" placeholder="Age">
+  <button>Submit</button>
+</form>
+
+<ul>
+  <li repeat.for="result of validationController.results" if.bind="!result.valid">${result}</li>
+</ul>

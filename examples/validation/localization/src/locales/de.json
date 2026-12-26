@@ -1,0 +1,9 @@
+{
+  "address": "Anschrift",
+  "name": "Name",
+  "age": "Alter",
+  "required": "Geben Sie einen Wert für ${$displayName} ein.",
+  "min": "${$displayName} muss mindestens ${$rule.min} sein.",
+  "addressLength": "${$displayName} braucht mindestens ${$rule.length} Zeichen.",
+  "nameRequired": "Ein anonymer Eintrag ist nicht möglich."
+}

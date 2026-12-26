@@ -1,0 +1,11 @@
+<form submit.trigger="submit()">
+  <div>
+    <input value.bind="person.name & validate" placeholder="Name">
+  </div>
+  <div>
+    <input value.bind="person.age & validate" placeholder="Age">
+    <strong validation-result-container></strong>
+  </div>
+  <button>Submit</button>
+  <button type="button" click.trigger="reset()">Reset</button>
+</form>

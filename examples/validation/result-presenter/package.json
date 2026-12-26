@@ -1,0 +1,21 @@
+{
+  "name": "result-presenter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite"
+  },
+  "dependencies": {
+    "@aurelia/kernel": "latest",
+    "@aurelia/validation": "latest",
+    "@aurelia/validation-html": "latest",
+    "aurelia": "latest"
+  },
+  "devDependencies": {
+    "@aurelia/vite-plugin": "latest",
+    "vite": "^7.3.1"
+  },
+  "stackblitz": {
+    "startCommand": "npm start"
+  }
+}

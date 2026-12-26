@@ -1,0 +1,13 @@
+<form submit.trigger="submit()">
+  <p>
+    <validation-container>
+      <input value.bind="person.name & validate" placeholder="Name, such as foo1">
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <input value.bind="person.age & validate" placeholder="Age">
+    </validation-container>
+  </p>
+  <button>Submit</button>
+</form>

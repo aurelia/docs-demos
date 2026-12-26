@@ -1,0 +1,15 @@
+<form submit.trigger="submit()">
+  <input value.bind="person.name & validate:'manual'" placeholder="Name">
+  <input value.bind="person.age & validate:'manual'" placeholder="Age">
+  <button>Submit</button>
+</form>
+
+<h3>Errors of the first ruleset: a name like foo1, at least 42 years</h3>
+<ul>
+  <li repeat.for="result of results" if.bind="!result.valid">${result}</li>
+</ul>
+
+<h3>Errors of the ruleset with the tag: a name with bar, at most 42 years</h3>
+<ul>
+  <li repeat.for="result of taggedResults" if.bind="!result.valid">${result}</li>
+</ul>

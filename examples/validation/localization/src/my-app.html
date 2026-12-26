@@ -1,0 +1,20 @@
+<button click.trigger="i18n.setLocale('en')">English</button>
+<button click.trigger="i18n.setLocale('de')">Deutsch</button>
+
+<form submit.trigger="submit()">
+  <h3>Rules in the component</h3>
+  <validation-container>
+    <input value.bind="order.address & validate" placeholder="Address">
+  </validation-container>
+
+  <h3>Model-based rules</h3>
+  <validation-container>
+    <input value.bind="person.name & validate" placeholder="Name">
+  </validation-container>
+  <br>
+  <validation-container>
+    <input value.bind="person.age & validate" placeholder="Age">
+  </validation-container>
+
+  <p><button>Submit</button></p>
+</form>

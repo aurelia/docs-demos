@@ -1,0 +1,7 @@
+{
+  "validation": {
+    "address": "Address",
+    "required": "Enter a value for ${$displayName}.",
+    "addressLength": "${$displayName} needs at least ${$rule.length} characters."
+  }
+}

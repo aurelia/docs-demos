@@ -1,0 +1,19 @@
+<p>
+  <input value.bind="person.name & validate:'manual'" placeholder="Name of the person">
+  <input value.bind="person.age & validate:'manual'" placeholder="Age of the person">
+  <input value.bind="company.city & validate:'manual'" placeholder="City of the company">
+</p>
+<p>
+  <button click.trigger="validate()">Validate everything</button>
+  <button click.trigger="validatePerson()">Validate the person</button>
+  <button click.trigger="validateName()">Validate the name</button>
+</p>
+<p>
+  <button click.trigger="reset()">Reset everything</button>
+  <button click.trigger="resetPerson()">Reset the person</button>
+  <button click.trigger="resetName()">Reset the name</button>
+</p>
+
+<ul>
+  <li repeat.for="result of validationController.results" if.bind="!result.valid">${result}</li>
+</ul>

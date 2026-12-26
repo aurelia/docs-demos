@@ -1,0 +1,28 @@
+<form submit.trigger="submit()">
+  <h3>The default template</h3>
+  <validation-container>
+    <input value.bind="person.name & validate" placeholder="Name">
+  </validation-container>
+  <br>
+  <validation-container>
+    <input value.bind="person.age & validate" placeholder="Age">
+  </validation-container>
+
+  <h3>Your own template for the errors, in the secondary slot</h3>
+  <validation-container errors.from-view="addressErrors">
+    <input value.bind="person.address & validate" placeholder="Address">
+    <small slot="secondary">
+      <em repeat.for="error of addressErrors">${error.result.message}</em>
+    </small>
+  </validation-container>
+
+  <h3>Your own template for the errors, in the default slot</h3>
+  <validation-container errors.from-view="cityErrors">
+    <small>
+      <em repeat.for="error of cityErrors">${error.result.message}</em>
+    </small>
+    <input slot="secondary" value.bind="person.city & validate" placeholder="City">
+  </validation-container>
+
+  <p><button>Submit</button></p>
+</form>

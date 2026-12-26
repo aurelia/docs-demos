@@ -1,0 +1,34 @@
+<form>
+  <ul>
+    <li repeat.for="error of validationController.results" if.bind="!error.valid">${error}</li>
+  </ul>
+
+  <div validation-errors.from-view="firstNameErrors">
+  <input class="${firstNameErrors.length ? 'error' : ''}" type="text" placeholder="First Name" value.bind="firstName & validate"></div>
+  <br>
+  <div validation-errors.from-view="lastNameErrors">
+  <input class="${lastNameErrors.length ? 'error' : ''}" type="text" placeholder="Last Name" value.bind="lastName & validate"></div>
+  <br>
+  <div validation-errors.from-view="ageErrors">
+  <input class="${ageErrors.length ? 'error' : ''}" type="number" placeholder="Age" value.bind="age & validate"></div>
+  <br>
+  <div validation-errors.from-view="typeErrors">
+    <label class="${typeErrors.length ? 'error' : ''}">
+      <input type="radio" name="type" checked.bind="type" value="user" />
+      User
+    </label>
+    <label class="${typeErrors.length ? 'error' : ''}">
+      <input type="radio" name="type" checked.bind="type" value="customer" />
+      Customer
+    </label>
+    <input type="hidden" value.bind="type & validate" />
+  </div>
+  <br>
+  <div validation-errors.from-view="emailErrors">
+  <input class="${emailErrors.length ? 'error' : ''}" type="email" placeholder="Email Address" value.bind="email & validate"></div>
+  <br>
+  <div validation-errors.from-view="websiteErrors" if.bind="type == 'user'">
+  <input class="${websiteErrors.length ? 'error' : ''}" type="url" placeholder="http://google.com" value.bind="website & validate"></div>
+  <br>
+  <button type="button" click.trigger="add()">Add</button>
+</form>

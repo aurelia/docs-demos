@@ -1,0 +1,18 @@
+<ol>
+  <li>Click "Validate", then "Add an error". You see two errors.</li>
+  <li>Enter an age and click "Revalidate the errors". Only the added error is left.</li>
+  <li>Click "Remove the error".</li>
+  <li>Add the error again and click "Validate". This removes it as well.</li>
+</ol>
+
+<input value.bind="person.age & validate:'manual'" placeholder="Age">
+<p>
+  <button click.trigger="validate()">Validate</button>
+  <button click.trigger="revalidate()">Revalidate the errors</button>
+  <button click.trigger="addError()" disabled.bind="result">Add an error</button>
+  <button click.trigger="removeError()" disabled.bind="!result">Remove the error</button>
+</p>
+
+<ul>
+  <li repeat.for="result of validationController.results" if.bind="!result.valid">${result}</li>
+</ul>

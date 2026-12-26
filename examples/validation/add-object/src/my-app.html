@@ -1,0 +1,13 @@
+<form submit.trigger="submit()">
+  <input value.bind="company.city & validate" placeholder="City of the company">
+  <button>Submit</button>
+</form>
+
+<p>
+  <button click.trigger="addObject()">Add the person</button>
+  <button click.trigger="removeObject()">Remove the person</button>
+</p>
+
+<ul>
+  <li repeat.for="result of validationController.results" if.bind="!result.valid">${result}</li>
+</ul>

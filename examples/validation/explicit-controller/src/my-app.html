@@ -1,0 +1,13 @@
+<p>
+  <validation-container>
+    <input value.bind="person.name & validate" placeholder="Name">
+  </validation-container>
+</p>
+<p>
+  <validation-container controller.bind="validationController2">
+    <input value.bind="person.age & validate:undefined:validationController2" placeholder="Age">
+  </validation-container>
+</p>
+
+<button click.trigger="validate1()">Validate with controller 1</button>
+<button click.trigger="validate2()">Validate with controller 2</button>

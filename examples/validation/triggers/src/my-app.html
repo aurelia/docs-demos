@@ -1,0 +1,42 @@
+<import from="./custom-input"></import>
+
+<p>Every name has to contain "foo" and can't be longer than 5 characters.</p>
+
+<form submit.trigger="submit()">
+  <p>
+    <validation-container>
+      <label>manual <input value.bind="manual.name & validate:'manual'"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>blur <input value.bind="blur.name & validate:'blur'"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>focusout on a custom element <custom-input value.two-way="focusoutOnElement.name & validate:'focusout'"></custom-input></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>blur on a custom element <custom-input value.two-way="blurOnElement.name & validate:'blur'"></custom-input></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>change <input value.bind="change.name & validate:'change'"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>changeOrBlur <input value.bind="changeOrBlur.name & validate:'changeOrBlur'"></label>
+    </validation-container>
+  </p>
+  <p>
+    <validation-container>
+      <label>changeOrFocusout on a custom element <custom-input value.two-way="changeOrFocusout.name & validate:'changeOrFocusout'"></custom-input></label>
+    </validation-container>
+  </p>
+  <button>Submit</button>
+</form>

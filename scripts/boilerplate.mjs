@@ -21,7 +21,7 @@ const filesOf = directory => fs.readdirSync(directory, { withFileTypes: true, re
   .map(entry => path.join(entry.parentPath, entry.name));
 
 /** Packages that the reader of the page imports, and not the demo itself. */
-const forTheReader = { 'validation/tutorial-starter': ['@aurelia/kernel', '@aurelia/validation'] };
+const forTheReader = { 'validation/tutorial-starter': ['@aurelia/kernel', '@aurelia/validation', '@aurelia/validation-html'] };
 
 /** The packages that the demo imports, with the versions of this repository. */
 function dependencies(demo) {

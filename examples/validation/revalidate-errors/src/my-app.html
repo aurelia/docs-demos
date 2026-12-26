@@ -1,0 +1,13 @@
+<ol>
+  <li>Click "Validate". The age is required.</li>
+  <li>Enter an age below 42 and click "Revalidate the errors". The error disappears, and there is no new one.</li>
+  <li>Click "Validate" again. Now you see that the age is too low.</li>
+</ol>
+
+<validation-container>
+  <input value.bind="person.age & validate:'manual'" placeholder="Age">
+</validation-container>
+<p>
+  <button click.trigger="validate()">Validate</button>
+  <button click.trigger="revalidate()">Revalidate the errors</button>
+</p>

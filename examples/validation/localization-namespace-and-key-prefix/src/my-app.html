@@ -1,0 +1,10 @@
+<button click.trigger="i18n.setLocale('en')">English</button>
+<button click.trigger="i18n.setLocale('de')">Deutsch</button>
+
+<form submit.trigger="submit()">
+  <p><label for="address" t="address"></label></p>
+  <validation-container>
+    <input id="address" value.bind="person.address & validate">
+  </validation-container>
+  <p><button t="submit"></button></p>
+</form>

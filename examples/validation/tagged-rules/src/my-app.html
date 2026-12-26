@@ -1,0 +1,12 @@
+<form submit.trigger="submit()">
+  <input value.bind="person.name" placeholder="Name">
+  <input value.bind="person.age" placeholder="Age">
+  <button>Validate</button>
+</form>
+
+<section repeat.for="run of runs">
+  <h4>${run.title}</h4>
+  <ul>
+    <li repeat.for="result of run.results" if.bind="!result.valid">${result}</li>
+  </ul>
+</section>
