@@ -21,11 +21,11 @@ async function isLoaded(demo) {
 
 const failed = [];
 const queue = [...demos];
-await Promise.all(Array.from({ length: 5 }, async () => {
+await Promise.all(Array.from({ length: 8 }, async () => {
   for (let demo = queue.shift(); demo; demo = queue.shift()) {
     let loaded = false;
-    for (let attempt = 0; attempt < 15 && !loaded; attempt++) {
-      if (attempt > 0) await wait(4);
+    for (let attempt = 0; attempt < 40 && !loaded; attempt++) {
+      if (attempt > 0) await wait(5);
       loaded = await isLoaded(demo).catch(() => false);
     }
     console.log(`${loaded ? 'loaded ' : 'MISSING'} ${demo}`);
