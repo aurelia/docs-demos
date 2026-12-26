@@ -1,0 +1,26 @@
+<style>
+  nav a {
+    display: block;
+  }
+</style>
+
+<nav>
+  <a load="c1">C1</a>
+
+  <!-- constructed path: /c2/1/foo -->
+  <a load="route: r2; params.bind: {p1: 1};">C2 {p1: 1}</a>
+
+  <!-- constructed path: /c2/2/foo/3 -->
+  <a load="route: r2; params.bind: {p1: 2, p2: 3};">C2 {p1: 2, p2: 3}</a>
+
+  <!-- constructed path: /c2/4/foo?p3=5 -->
+  <a load="route: r2; params.bind: {p1: 4, p3: 5};">C2 {p1: 4, p3: 5}</a>
+
+  <!-- constructed path: /c2/6/foo/7/bar/8 -->
+  <a load="route: r2; params.bind: {p1: 6, p2: 7, p3: 8};">C2 {p1: 6, p2: 7, p3: 8}</a>
+
+  <!-- constructed path: /c2/9/foo/10/bar/11?p4=awesome&p5=possum -->
+  <a load="route: r2; params.bind: {p1: 9, p2: 10, p3: 11, p4: 'awesome', p5: 'possum'};">C2 {p1: 9, p2: 10, p3: 11, p4: 'awesome', p5: 'possum'}</a>
+</nav>
+
+<au-viewport></au-viewport>

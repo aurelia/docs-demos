@@ -1,0 +1,14 @@
+<p>
+  <button click.trigger="load()">No options</button>
+  <button click.trigger="loadWithTitle()">title</button>
+  <button click.trigger="loadWithTitleSeparator()">titleSeparator</button>
+  <button click.trigger="loadWithQueryParams()">queryParams</button>
+  <button click.trigger="loadWithFragment()">fragment</button>
+</p>
+
+<p>
+  Title: ${currentRoute.title}<br>
+  URL: /${currentRoute.url}
+</p>
+
+<au-viewport></au-viewport>

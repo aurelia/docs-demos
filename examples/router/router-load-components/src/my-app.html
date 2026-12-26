@@ -1,0 +1,38 @@
+<style>
+  .content {
+    display: flex;
+    gap: 3rem;
+  }
+</style>
+
+<p>
+  Classes:
+  <button click.trigger="loadClass()">ChildOne</button>
+  <button click.trigger="loadClasses()">ChildOne and ChildTwo</button>
+</p>
+<p>
+  Definitions:
+  <button click.trigger="loadDefinition()">ChildOne</button>
+  <button click.trigger="loadDefinitions()">ChildOne and ChildTwo</button>
+</p>
+<p>
+  Functions:
+  <button click.trigger="loadFunction()">ChildOne</button>
+  <button click.trigger="loadFunctions()">ChildOne and ChildTwo</button>
+</p>
+<p>
+  Imports:
+  <button click.trigger="loadImport()">ChildOne</button>
+  <button click.trigger="loadImports()">ChildOne and ChildTwo</button>
+</p>
+
+<div class="content">
+  <div>
+    <h4>vp1</h4>
+    <au-viewport name="vp1"></au-viewport>
+  </div>
+  <div>
+    <h4>vp2</h4>
+    <au-viewport name="vp2" default.bind="null"></au-viewport>
+  </div>
+</div>

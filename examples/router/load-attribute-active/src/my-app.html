@@ -1,0 +1,20 @@
+<style>
+  a.active {
+    font-weight: bolder;
+  }
+</style>
+
+<nav>
+  <a
+    load="route: foo; params.bind: { id: 1 }; active.bind: active1"
+    active.class="active1"
+    >foo/1</a
+  >
+  <a
+    load="route: foo; params.bind: { id: 2 }; active.bind: active2"
+    active.class="active2"
+    >foo/2</a
+  >
+</nav>
+
+<au-viewport></au-viewport>

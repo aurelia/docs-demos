@@ -1,0 +1,26 @@
+<style>
+  .content {
+    display: flex;
+    gap: 3rem;
+  }
+</style>
+
+<nav>
+  <!-- paths pointing to individual routes -->
+  <a load="c1">C1</a>
+  <a load="c2">C2</a>
+  <!-- bound arrays involving sibling viewports (named vp1 and vp2) -->
+  <a load.bind="['c1', 'c2']">C1 and C2</a>
+  <a load.bind="[{ component: 'c1', viewport: 'vp2' }, { component: 'c2', viewport: 'vp1' }]">C1 in vp2 and C2 in vp1</a>
+</nav>
+
+<div class="content">
+  <div>
+    <h4>vp1</h4>
+    <au-viewport name="vp1"></au-viewport>
+  </div>
+  <div>
+    <h4>vp2</h4>
+    <au-viewport name="vp2" default.bind="null"></au-viewport>
+  </div>
+</div>
