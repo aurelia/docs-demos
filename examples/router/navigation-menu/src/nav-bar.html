@@ -1,0 +1,7 @@
+<import from="./first-non-empty"></import>
+
+<nav style="display: flex; gap: 0.5rem;">
+    <template repeat.for="route of navModel.routes">
+        <a href.bind="route.path | firstNonEmpty">${route.title}</a>
+    </template>
+</nav>

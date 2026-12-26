@@ -1,0 +1,8 @@
+<nav>
+  <a load="home">Home</a>
+  <a load="about">About</a>
+  <a load="restricted">Restricted</a>
+  <button if.bind="authService.currentClaims" click.trigger="logout()">Log out</button>
+</nav>
+
+<au-viewport></au-viewport>

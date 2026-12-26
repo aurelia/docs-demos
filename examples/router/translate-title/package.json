@@ -1,0 +1,22 @@
+{
+  "name": "translate-title",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite"
+  },
+  "dependencies": {
+    "@aurelia/i18n": "latest",
+    "@aurelia/kernel": "latest",
+    "@aurelia/router": "latest",
+    "@aurelia/runtime-html": "latest",
+    "aurelia": "latest"
+  },
+  "devDependencies": {
+    "@aurelia/vite-plugin": "latest",
+    "vite": "^7.3.1"
+  },
+  "stackblitz": {
+    "startCommand": "npm start"
+  }
+}

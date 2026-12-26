@@ -1,0 +1,13 @@
+<p>hook1 allows c1 with an even id, and c2 with an odd id.</p>
+
+<nav>
+  <a load="c1/42">c1/42</a>
+  <a load="c2/43">c2/43</a>
+  <a load="c1/43">c1/43</a>
+  <a load="c2/42">c2/42</a>
+</nav>
+
+<au-viewport></au-viewport>
+
+<p><button click.trigger="entries.splice(0)">Clear the log</button></p>
+<div repeat.for="entry of entries">${entry}</div>
