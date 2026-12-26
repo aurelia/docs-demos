@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const ref = process.argv[2] ?? 'main';
-const base = `https://stackblitz.com/github/${process.env.GITHUB_REPOSITORY ?? 'aurelia/docs-demos'}/tree/${ref}`;
+const base = `https://stackblitz.com/github/${process.env.GITHUB_REPOSITORY ?? 'aurelia/docs-demos'}/tree/${ref}/examples`;
 const demos = fs.readdirSync(path.join(root, 'tests'), { recursive: true })
   .filter(file => file.endsWith('.spec.ts'))
   .map(file => file.replace(/\\/g, '/').replace('.spec.ts', ''));

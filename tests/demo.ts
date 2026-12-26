@@ -18,7 +18,7 @@ const freePort = () => new Promise<number>((resolve, reject) => {
 });
 
 /**
- * Starts the demo that belongs to the test file and opens it: `tests/router/redirect.spec.ts` tests `router/redirect`.
+ * Starts the demo that belongs to the test file and opens it: `tests/router/redirect.spec.ts` tests `examples/router/redirect`.
  * The test fails if the demo writes a warning or an error to the console. If a message belongs to the demo, allow it:
  * `test.use({ allow: /AUR3271/ })`.
  */
@@ -31,7 +31,7 @@ export const test = base.extend<{ allow: RegExp | undefined }>({
     const vite = spawn(
       process.execPath,
       [path.join(viteFolder, 'bin/vite.js'), '--port', String(port), '--strictPort', '--host', '127.0.0.1'],
-      { cwd: path.join(root, demo), env: { ...process.env, FORCE_COLOR: '0' } },
+      { cwd: path.join(root, 'examples', demo), env: { ...process.env, FORCE_COLOR: '0' } },
     );
     let output = '';
     await new Promise<void>((resolve, reject) => {

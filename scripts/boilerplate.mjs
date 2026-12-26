@@ -6,15 +6,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
+const examples = path.join(root, 'examples');
 const own = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const args = process.argv.slice(2);
 const check = args[0] === '--check';
 const isDirectory = file => fs.existsSync(file) && fs.statSync(file).isDirectory();
-const list = directory => fs.readdirSync(path.join(root, directory)).filter(name => isDirectory(path.join(root, directory, name)));
-const demos = list('.')
-  .filter(area => !/^(node_modules|scripts|tests|test-results|playwright-report|\..*)$/.test(area))
-  .flatMap(area => list(area).map(name => `${area}/${name}`))
-  .filter(demo => isDirectory(path.join(root, demo, 'src')));
+const list = directory => fs.readdirSync(directory).filter(name => isDirectory(path.join(directory, name)));
+const demos = list(examples)
+  .flatMap(area => list(path.join(examples, area)).map(name => `${area}/${name}`))
+  .filter(demo => isDirectory(path.join(examples, demo, 'src')));
 
 const filesOf = directory => fs.readdirSync(directory, { withFileTypes: true, recursive: true })
   .filter(entry => entry.isFile())
@@ -23,7 +23,7 @@ const filesOf = directory => fs.readdirSync(directory, { withFileTypes: true, re
 /** The packages that the demo imports, with the versions of this repository. */
 function dependencies(demo) {
   const names = new Set(['aurelia']);
-  for (const file of filesOf(path.join(root, demo, 'src')).filter(file => file.endsWith('.ts'))) {
+  for (const file of filesOf(path.join(examples, demo, 'src')).filter(file => file.endsWith('.ts'))) {
     for (const [, name] of fs.readFileSync(file, 'utf8').matchAll(/(?:from\s+|import\s*\(?\s*)'((?:@[\w-]+\/)?[\w-]+)[^']*'/g)) names.add(name);
   }
   return Object.fromEntries([...names].sort().map(name => [name, own.dependencies[name] ?? missing(demo, name)]));
@@ -96,11 +96,11 @@ export default defineConfig({
 
 let outdated = 0;
 for (const demo of !check && args[0] ? [args[0]] : demos) {
-  const index = path.join(root, demo, 'index.html');
+  const index = path.join(examples, demo, 'index.html');
   const title = (!check && args[1]) || (fs.existsSync(index) && fs.readFileSync(index, 'utf8').match(/<title>(.*)<\/title>/)?.[1]);
   if (!title) throw new Error(`${demo} has no title yet: node scripts/boilerplate.mjs ${demo} "Its title"`);
   for (const [name, content] of Object.entries(files(demo, title))) {
-    const file = path.join(root, demo, name);
+    const file = path.join(examples, demo, name);
     if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) continue;
     outdated++;
     console.log(`${check ? 'out of date' : 'written'}: ${demo}/${name}`);
