@@ -46,12 +46,14 @@ export const test = base.extend<{ allow: RegExp | undefined }>({
   },
 
   page: async ({ page, allow }, use) => {
+    // On its first start, Vite prepares the packages, reloads the page, and may write errors of its own. So this visit doesn't count.
+    await page.goto('/', { waitUntil: 'networkidle' });
+
     const messages: string[] = [];
     page.on('pageerror', error => messages.push(`uncaught: ${error.message}`));
     page.on('console', message => {
       if (message.type() === 'error' || message.type() === 'warning') messages.push(`${message.type()}: ${message.text()}`);
     });
-    // On its first start, Vite prepares the packages and then reloads the page once.
     await page.goto('/', { waitUntil: 'networkidle' });
     await use(page);
     expect(messages.filter(message => !allow?.test(message))).toEqual([]);

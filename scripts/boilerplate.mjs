@@ -1,5 +1,5 @@
 // Writes the files that every demo needs and that nobody reads: package.json, index.html, tsconfig.json, and vite.config.ts.
-//   node scripts/boilerplate.mjs                              all demos (they keep their titles)
+//   node scripts/boilerplate.mjs                              all demos (they keep their titles and base URLs)
 //   node scripts/boilerplate.mjs router/redirect "Redirects"  a new demo, or a new title
 //   node scripts/boilerplate.mjs --check                      only checks that the files are up to date
 import fs from 'node:fs';
@@ -20,9 +20,12 @@ const filesOf = directory => fs.readdirSync(directory, { withFileTypes: true, re
   .filter(entry => entry.isFile())
   .map(entry => path.join(entry.parentPath, entry.name));
 
+/** Packages that the reader of the page imports, and not the demo itself. */
+const forTheReader = { 'validation/tutorial-starter': ['@aurelia/kernel', '@aurelia/validation'] };
+
 /** The packages that the demo imports, with the versions of this repository. */
 function dependencies(demo) {
-  const names = new Set(['aurelia']);
+  const names = new Set(['aurelia', ...forTheReader[demo] ?? []]);
   for (const file of filesOf(path.join(examples, demo, 'src')).filter(file => file.endsWith('.ts'))) {
     for (const [, name] of fs.readFileSync(file, 'utf8').matchAll(/(?:from\s+|import\s*\(?\s*)'((?:@[\w-]+\/)?[\w-]+)[^']*'/g)) names.add(name);
   }
@@ -35,7 +38,7 @@ function missing(demo, name) {
   throw new Error(`${demo} imports ${name}. Add it to the dependencies in package.json.`);
 }
 
-function files(demo, title) {
+function files(demo, title, base) {
   return {
     'package.json': JSON.stringify({
       name: path.basename(demo),
@@ -78,7 +81,7 @@ export default defineConfig({
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title}</title>
-    <base href="/">
+    <base href="${base}">
     <style>
       body { margin: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.5; }
       nav a { margin-right: 1rem; }
@@ -97,9 +100,11 @@ export default defineConfig({
 let outdated = 0;
 for (const demo of !check && args[0] ? [args[0]] : demos) {
   const index = path.join(examples, demo, 'index.html');
-  const title = (!check && args[1]) || (fs.existsSync(index) && fs.readFileSync(index, 'utf8').match(/<title>(.*)<\/title>/)?.[1]);
+  const html = fs.existsSync(index) ? fs.readFileSync(index, 'utf8') : '';
+  const title = (!check && args[1]) || html.match(/<title>(.*)<\/title>/)?.[1];
+  const base = html.match(/<base href="(.*)">/)?.[1] ?? '/';
   if (!title) throw new Error(`${demo} has no title yet: node scripts/boilerplate.mjs ${demo} "Its title"`);
-  for (const [name, content] of Object.entries(files(demo, title))) {
+  for (const [name, content] of Object.entries(files(demo, title, base))) {
     const file = path.join(examples, demo, name);
     if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) continue;
     outdated++;
