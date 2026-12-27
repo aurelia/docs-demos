@@ -24,7 +24,7 @@ const filesOf = directory => fs.readdirSync(directory, { withFileTypes: true, re
 const forTheReader = { 'validation/tutorial-starter': ['@aurelia/kernel', '@aurelia/validation', '@aurelia/validation-html'] };
 
 /** Demos that style the whole page themselves. */
-const withOwnPageStyle = ['tutorials/todo'];
+const withOwnPageStyle = ['tutorials/todo', 'tutorials/dashboard'];
 
 /** Aurelia's Vite plugin puts a decorator on a component. Vite only compiles TypeScript, so a demo with .js files has to ask for more. */
 const compilesJavaScript = demo => filesOf(path.join(examples, demo, 'src')).some(file => file.endsWith('.js'));

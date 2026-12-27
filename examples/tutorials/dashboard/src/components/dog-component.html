@@ -1,0 +1,9 @@
+<div class="component dog-component" promise.bind="api.fetchData('/dog.json', 'Unable to fetch doggo :(')">
+    <template pending>Fetching doggo...</template>
+    <template then="dog">
+        <img src.bind="dog.url" loading="lazy">
+    </template>
+    <template catch="err">
+        <p>${err}</p>
+    </template>
+</div>
