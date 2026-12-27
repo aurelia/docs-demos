@@ -23,10 +23,16 @@ const filesOf = directory => fs.readdirSync(directory, { withFileTypes: true, re
 /** Packages that the reader of the page imports, and not the demo itself. */
 const forTheReader = { 'validation/tutorial-starter': ['@aurelia/kernel', '@aurelia/validation', '@aurelia/validation-html'] };
 
+/** Demos that style the whole page themselves. */
+const withOwnPageStyle = ['tutorials/todo'];
+
+/** Aurelia's Vite plugin puts a decorator on a component. Vite only compiles TypeScript, so a demo with .js files has to ask for more. */
+const compilesJavaScript = demo => filesOf(path.join(examples, demo, 'src')).some(file => file.endsWith('.js'));
+
 /** The packages that the demo imports, with the versions of this repository. */
 function dependencies(demo) {
   const names = new Set(['aurelia', ...forTheReader[demo] ?? []]);
-  for (const file of filesOf(path.join(examples, demo, 'src')).filter(file => file.endsWith('.ts'))) {
+  for (const file of filesOf(path.join(examples, demo, 'src')).filter(file => /\.[jt]s$/.test(file))) {
     for (const [, name] of fs.readFileSync(file, 'utf8').matchAll(/(?:from\s+|import\s*\(?\s*)'((?:@[\w-]+\/)?[\w-]+)[^']*'/g)) names.add(name);
   }
   return Object.fromEntries([...names].sort().map(name => [name, own.dependencies[name] ?? missing(demo, name)]));
@@ -57,7 +63,7 @@ function files(demo, title, base) {
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  esbuild: { target: 'es2022' },
+  esbuild: { target: 'es2022'${compilesJavaScript(demo) ? ', include: /\\.[jt]s$/, exclude: /node_modules/' : ''} },
   plugins: [aurelia()],
 });
 `,
@@ -82,12 +88,12 @@ export default defineConfig({
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${title}</title>
     <base href="${base}">
-    <style>
+${withOwnPageStyle.includes(demo) ? '' : `    <style>
       body { margin: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.5; }
       nav a { margin-right: 1rem; }
       .active { font-weight: bold; }
     </style>
-    <script type="module" src="/src/main.ts"></script>
+`}    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <my-app></my-app>
