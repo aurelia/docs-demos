@@ -21,7 +21,7 @@
       <input type="radio" name="type" checked.bind="type" value="customer" />
       Customer
     </label>
-    <input type="hidden" value.bind="type & validate" />
+    <input type="hidden" value.bind="type & validate:'change'" />
   </div>
   <br>
   <div validation-errors.from-view="emailErrors">

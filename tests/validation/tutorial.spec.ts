@@ -16,6 +16,7 @@ test('shows the errors and turns the inputs red', async ({ page }) => {
   await page.getByPlaceholder('Age').fill('17');
   await page.getByPlaceholder('Email Address').fill('ada');
   await page.getByLabel('Customer').check();
+  await expect(page.getByText('Type is required.')).toHaveCount(0);
   await add.click();
   await expect(errors).toHaveText(['Age must be at least 18.', 'Email is not a valid email.']);
   await expect(page.getByPlaceholder('First Name')).not.toHaveClass(/error/);
