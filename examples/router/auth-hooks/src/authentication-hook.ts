@@ -20,6 +20,7 @@ export class AuthenticationHook {
       return true;
     // we add the current url to the return_url query to the login page,
     // so that login page can redirect to that url after successful login.
-    return `login?return_url=${next.computeAbsolutePath()}`;
+    const query = next.queryParams.toString();
+    return `login?return_url=${encodeURIComponent(next.computeAbsolutePath() + (query ? `?${query}` : ''))}`;
   }
 }

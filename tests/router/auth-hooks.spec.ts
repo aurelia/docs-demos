@@ -11,6 +11,14 @@ test('without a user, a protected page leads to the login page, and from there b
   await expect(page).toHaveURL(/\/about$/);
 });
 
+test('the query of the address is still there after the login', async ({ page }) => {
+  await page.goto('/about?tab=team');
+  await expect(page.getByRole('heading')).toHaveText('Log in');
+  await page.getByRole('button', { name: 'Log in as user' }).click();
+  await expect(page.getByRole('heading')).toHaveText('About');
+  await expect(page).toHaveURL(/\/about\?tab=team$/);
+});
+
 test('a user without the claim gets the forbidden page, and the admin gets the restricted page', async ({ page }) => {
   await page.getByRole('link', { name: 'Restricted' }).click();
   await page.getByRole('button', { name: 'Log in as user' }).click();
