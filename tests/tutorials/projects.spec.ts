@@ -76,6 +76,7 @@ test('validates a new project, adds it, and asks before it loses a note', async 
   await click(page, 'link', 'Add project');
   await click(page, 'button', 'Create');
   await expect(page.getByText('Project name is required.')).toBeVisible();
+  await expect(page.getByLabel('Description')).toHaveValue('');
   await page.getByLabel('Project name').fill('Office move');
   await page.getByLabel('Budget').fill('2000000');
   await click(page, 'button', 'Create');
@@ -86,6 +87,7 @@ test('validates a new project, adds it, and asks before it loses a note', async 
 
   await card(page, 'Office move').getByRole('link', { name: 'Open project' }).click();
   await expect(page.getByRole('heading', { name: 'Office move' })).toBeVisible();
+  await expect(page.getByPlaceholder('Add notes about this project...')).toHaveValue('');
   await page.getByPlaceholder('Add notes about this project...').fill('Ask for offers');
   page.once('dialog', dialog => dialog.dismiss());
   await click(page, 'link', 'Back to Overview');
