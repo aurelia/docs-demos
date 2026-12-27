@@ -1,0 +1,21 @@
+<div class="dialog confirm-dialog">
+  <header class="dialog__header">
+    <h2>${title}</h2>
+  </header>
+
+  <div class="dialog__body">
+    <p>${message}</p>
+  </div>
+
+  <footer class="dialog__footer">
+    <button type="button" click.trigger="cancel()" class="btn btn--secondary">
+      ${cancelLabel}
+    </button>
+    <button
+      type="button"
+      click.trigger="confirm()"
+      class="btn ${danger ? 'btn--danger' : 'btn--primary'}">
+      ${confirmLabel}
+    </button>
+  </footer>
+</div>

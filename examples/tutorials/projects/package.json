@@ -1,0 +1,27 @@
+{
+  "name": "projects",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite"
+  },
+  "dependencies": {
+    "@aurelia/dialog": "latest",
+    "@aurelia/i18n": "latest",
+    "@aurelia/kernel": "latest",
+    "@aurelia/router": "latest",
+    "@aurelia/runtime-html": "latest",
+    "@aurelia/state": "latest",
+    "@aurelia/validation": "latest",
+    "@aurelia/validation-html": "latest",
+    "@aurelia/validation-i18n": "latest",
+    "aurelia": "latest"
+  },
+  "devDependencies": {
+    "@aurelia/vite-plugin": "latest",
+    "vite": "^7.3.1"
+  },
+  "stackblitz": {
+    "startCommand": "npm start"
+  }
+}

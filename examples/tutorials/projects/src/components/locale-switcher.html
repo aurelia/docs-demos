@@ -1,0 +1,9 @@
+<section class="locale-switcher">
+  <button
+    repeat.for="locale of locales"
+    click.trigger="setLocale(locale)"
+    class.bind="locale === currentLocale ? 'active' : ''"
+    t="locale.${locale}">
+    ${locale}
+  </button>
+</section>

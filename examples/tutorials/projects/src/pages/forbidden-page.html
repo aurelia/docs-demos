@@ -1,0 +1,8 @@
+<import from="../components/app-shell"></import>
+
+<app-shell>
+  <h1 au-slot="title" t="forbidden.title">Access denied</h1>
+  <a au-slot="actions" load="../dashboard" t="admin.backToDashboard">Back to Dashboard</a>
+
+  <p t="forbidden.message">You do not have permission to view that page.</p>
+</app-shell>

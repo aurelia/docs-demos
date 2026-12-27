@@ -1,0 +1,8 @@
+<import from="../components/app-shell"></import>
+
+<app-shell>
+  <h1 au-slot="title" t="admin.title">Admin</h1>
+  <a au-slot="actions" load="../dashboard" t="admin.backToDashboard">Back to Dashboard</a>
+
+  <p t="admin.adminOnly">Only admins can access this page.</p>
+</app-shell>

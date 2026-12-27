@@ -1,0 +1,7 @@
+<import from="./task-item"></import>
+
+<ul class="task-list">
+  <li repeat.for="task of tasks">
+    <task-item task.bind="task" project-id.bind="projectId"></task-item>
+  </li>
+</ul>

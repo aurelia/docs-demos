@@ -1,0 +1,30 @@
+<import from="../components/app-shell"></import>
+<import from="../components/task-list"></import>
+
+<app-shell>
+  <h1 au-slot="title">${project?.name ?? 'Not found'}</h1>
+  <a au-slot="actions" load="../overview" t="detail.backToOverview">Back to Overview</a>
+
+  <template if.bind="project">
+    <div class="project-meta">
+      <span t="projects.createdOn">Created on</span>: ${project.createdAt | df:{ dateStyle: 'long' }}
+      <br />
+      <span t="projects.budget">Budget</span>: ${project.budget | nf:{ style: 'currency', currency: 'USD' }}
+    </div>
+
+    <task-list tasks.bind="project.tasks" project-id.bind="project.id"></task-list>
+
+    <section class="notes">
+      <h2 t="detail.notes">Notes</h2>
+      <textarea
+        value.bind="notes"
+        rows="4"
+        t="[placeholder]detail.notesPlaceholder"
+        placeholder="Add notes about this project...">
+      </textarea>
+      <button click.trigger="save()" t="detail.save">Save</button>
+    </section>
+  </template>
+
+  <p else>Project not found.</p>
+</app-shell>

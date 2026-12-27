@@ -1,0 +1,6 @@
+<label class="task-item">
+  <input type="checkbox" checked.to-view="task.done" change.trigger="toggleTask()" />
+  <span class.bind="task.done ? 'task-item__done' : ''">
+    ${task.title}
+  </span>
+</label>

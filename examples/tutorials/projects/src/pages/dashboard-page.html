@@ -1,0 +1,12 @@
+<import from="../components/app-shell"></import>
+<import from="../components/auth-status"></import>
+
+<app-shell>
+  <h1 au-slot="title" t="dashboard.title">Dashboard</h1>
+  <a au-slot="actions" load="../projects" t="projects.title">View Projects</a>
+
+  <p t="dashboard.welcome">Welcome to Project Pulse</p>
+  <p t="dashboard.intro">Use the Projects page to manage tasks.</p>
+
+  <auth-status></auth-status>
+</app-shell>

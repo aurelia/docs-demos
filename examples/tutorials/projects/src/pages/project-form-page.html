@@ -1,0 +1,52 @@
+<import from="../components/app-shell"></import>
+
+<app-shell>
+  <h1 au-slot="title" t="${isEditMode ? 'form.editProject' : 'form.createProject'}">
+    ${isEditMode ? 'Edit Project' : 'Create Project'}
+  </h1>
+  <a au-slot="actions" load="../overview" t="detail.backToOverview">Back to Overview</a>
+
+  <form submit.trigger="save()" class="project-form">
+    <div class="form-field" validation-errors.from-view="nameErrors">
+      <label for="projectName" t="form.projectName">Project name</label>
+      <input
+        id="projectName"
+        type="text"
+        value.bind="project.name & validate" />
+      <span class="validation-errors">
+        <span repeat.for="error of nameErrors">${error.result.message}</span>
+      </span>
+    </div>
+
+    <div class="form-field" validation-errors.from-view="descriptionErrors">
+      <label for="description" t="form.description">Description</label>
+      <textarea
+        id="description"
+        value.bind="project.description & validate"
+        rows="4">
+      </textarea>
+      <span class="validation-errors">
+        <span repeat.for="error of descriptionErrors">${error.result.message}</span>
+      </span>
+    </div>
+
+    <div class="form-field" validation-errors.from-view="budgetErrors">
+      <label for="budget" t="form.budget">Budget</label>
+      <input
+        id="budget"
+        type="number"
+        value.bind="project.budget & validate"
+        step="any" />
+      <span class="validation-errors">
+        <span repeat.for="error of budgetErrors">${error.result.message}</span>
+      </span>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" click.trigger="cancel()" t="form.cancel">Cancel</button>
+      <button type="submit" t="${isEditMode ? 'form.update' : 'form.create'}">
+        ${isEditMode ? 'Update' : 'Create'}
+      </button>
+    </div>
+  </form>
+</app-shell>

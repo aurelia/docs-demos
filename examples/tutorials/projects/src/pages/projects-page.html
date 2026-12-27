@@ -1,0 +1,17 @@
+<import from="../components/app-shell"></import>
+
+<app-shell>
+  <h1 au-slot="title" t="projects.title">Projects</h1>
+  <a au-slot="actions" load="../dashboard" t="admin.backToDashboard">Back to Dashboard</a>
+
+  <nav class="projects-subnav">
+    <a load="overview" t="projects.overview">Overview</a>
+    <a load="activity" t="projects.activity">Activity</a>
+  </nav>
+
+  <p class="nav-meta" if.bind="lastNavigation">
+    Last navigation: ${lastNavigation}
+  </p>
+
+  <au-viewport></au-viewport>
+</app-shell>

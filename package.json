@@ -11,8 +11,10 @@
     "load-on-stackblitz": "node scripts/load-on-stackblitz.mjs"
   },
   "dependencies": {
+    "@aurelia/dialog": "latest",
     "@aurelia/i18n": "latest",
     "@aurelia/router": "latest",
+    "@aurelia/state": "latest",
     "@aurelia/validation": "latest",
     "@aurelia/validation-html": "latest",
     "@aurelia/validation-i18n": "latest",

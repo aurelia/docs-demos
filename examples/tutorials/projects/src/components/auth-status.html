@@ -1,0 +1,10 @@
+<section class="auth-status">
+  <p if.bind="user">
+    ${signedInMessage}
+    <br />
+    <span t="dashboard.roles">Roles</span>: ${user.roles.join(', ')}
+  </p>
+  <p if.bind="!user" t="dashboard.signedOut">Signed out.</p>
+
+  <button click.trigger="toggleAdmin()" t="dashboard.toggleAdmin">Toggle Admin Role</button>
+</section>

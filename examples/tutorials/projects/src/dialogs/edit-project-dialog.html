@@ -1,0 +1,39 @@
+<div class="dialog edit-dialog">
+  <header class="dialog__header">
+    <h2>${title}</h2>
+  </header>
+
+  <form class="dialog__body" submit.trigger="save()">
+    <div class="form-field" validation-errors.from-view="nameErrors">
+      <label for="editName" t="form.projectName">Project name</label>
+      <input
+        id="editName"
+        type="text"
+        value.bind="editedProject.name & validate" />
+      <span class="validation-errors">
+        <span repeat.for="error of nameErrors">${error.result.message}</span>
+      </span>
+    </div>
+
+    <div class="form-field" validation-errors.from-view="budgetErrors">
+      <label for="editBudget" t="form.budget">Budget</label>
+      <input
+        id="editBudget"
+        type="number"
+        value.bind="editedProject.budget & validate"
+        step="100" />
+      <span class="validation-errors">
+        <span repeat.for="error of budgetErrors">${error.result.message}</span>
+      </span>
+    </div>
+  </form>
+
+  <footer class="dialog__footer">
+    <button type="button" click.trigger="cancel()" class="btn btn--secondary" t="form.cancel">
+      Cancel
+    </button>
+    <button type="button" click.trigger="save()" class="btn btn--primary" t="form.update">
+      Update
+    </button>
+  </footer>
+</div>

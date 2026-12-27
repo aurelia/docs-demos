@@ -1,0 +1,30 @@
+<import from="./task-list"></import>
+
+<section class="project-card">
+  <header class="project-card__header">
+    <h3>${project.name}</h3>
+    <span class="project-card__count" t="projects.tasks" t-params.bind="{ count: project.tasks.length }">
+      ${project.tasks.length} tasks
+    </span>
+  </header>
+
+  <div class="project-card__meta">
+    <span t="projects.createdOn">Created on</span>: ${project.createdAt | df}
+    <br />
+    <span t="projects.budget">Budget</span>: ${project.budget | nf:{ style: 'currency', currency: 'USD' }}
+  </div>
+
+  <task-list tasks.bind="project.tasks" project-id.bind="project.id"></task-list>
+
+  <footer class="project-card__footer">
+    <a load="../detail/${project.id}" t="projects.openProject">
+      Open project
+    </a>
+    <button type="button" click.trigger="edit()" t="form.editProject">
+      Edit
+    </button>
+    <button type="button" class="project-card__remove" click.trigger="remove()" t="projects.remove">
+      Remove
+    </button>
+  </footer>
+</section>

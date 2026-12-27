@@ -1,0 +1,33 @@
+<import from="../components/project-card"></import>
+
+<section class="toolbar">
+  <input
+    value.bind="searchQuery"
+    t="[placeholder]projects.searchPlaceholder"
+    placeholder="Search projects" />
+  <button if.bind="searchQuery" click.trigger="clearSearch()" t="projects.clear">
+    Clear
+  </button>
+  <button if.bind="searchQuery" click.trigger="syncQueryToUrl()" t="projects.shareFilter">
+    Share Filter
+  </button>
+  <a load="../new" class="btn" t="projects.addProject">
+    Add project
+  </a>
+</section>
+
+<div class="project-grid">
+  <project-card
+    repeat.for="project of filteredProjects"
+    project.bind="project"
+    on-remove.bind="(project) => removeProject(project)"
+    on-update.bind="(project) => updateProject(project)">
+  </project-card>
+</div>
+
+<aside class="activity" if.bind="recentActivity.length">
+  <h2 t="projects.recentActivity">Recent activity</h2>
+  <ul>
+    <li repeat.for="entry of recentActivity">${entry}</li>
+  </ul>
+</aside>
